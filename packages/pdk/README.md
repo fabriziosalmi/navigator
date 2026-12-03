@@ -171,9 +171,8 @@ Validate and create NIP v1.0 compliant events.
 
 ## 📚 Learn More
 
-- [NIP Protocol Specification](../../NIP.md)
-- [Plugin Development Guide](../../docs/PLUGIN_DEVELOPMENT.md)
-- [Type Definitions](@navigator.menu/types)
+- [Plugin Development Guide](../../apps/docs-site/plugin-architecture.md)
+- [Type Definitions](../types)
 
 ## 📝 License
 

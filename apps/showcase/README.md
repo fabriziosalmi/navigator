@@ -215,7 +215,7 @@ await actCustomBehavior(page);
 
 - [Playwright Documentation](https://playwright.dev/docs/intro)
 - [Navigator Documentation](https://github.com/fabriziosalmi/navigator)
-- [Cognitive Showcase Architecture](../README.md)
+- [Cognitive Showcase Architecture](../docs-site/cognitive-intelligence.md)
 
 ---
 
