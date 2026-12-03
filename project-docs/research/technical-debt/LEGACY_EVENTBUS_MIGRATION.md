@@ -293,9 +293,8 @@ To help with this migration:
 
 ## References
 
-- [ARCHITECTURE.md](../docs/ARCHITECTURE.md) - Unidirectional Flow architecture
-- [SPRINT_1_UNIDIRECTIONAL_FLOW_COMPLETION.md](../SPRINT_1_UNIDIRECTIONAL_FLOW_COMPLETION.md) - Store implementation details
-- [Store API Documentation](../docs/API_STORE.md) (if exists)
+- [ARCHITECTURE.md](../../../apps/docs-site/architecture.md) - Unidirectional Flow architecture
+- [SPRINT_1_UNIDIRECTIONAL_FLOW_COMPLETION.md](../../reports/SPRINT_1_UNIDIRECTIONAL_FLOW_COMPLETION.md) - Store implementation details
 
 ---
 

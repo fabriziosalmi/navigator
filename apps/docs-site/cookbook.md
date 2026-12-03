@@ -97,12 +97,12 @@ core.start();
 
 ## Table of Contents
 
-1. [**Getting Started with React**](#getting-started-with-react) ⭐ **START HERE**
-2. [Image Carousel with Gestures](#image-carousel-with-gestures)
-3. [Video Player with Voice Commands](#video-player-with-voice-commands)
-4. [Navigator + Three.js (3D Cube)](#navigator--threejs-3d-cube)
-5. [Next.js Integration](#nextjs-integration)
-6. [Custom Plugin: Shake to Undo](#custom-plugin-shake-to-undo)
+1. [**Getting Started with React**](#recipe-1-building-a-keyboard-controlled-counter-in-react-in-under-5-minutes) ⭐ **START HERE**
+2. [Image Carousel with Gestures](#recipe-2-image-carousel-with-touch-gestures)
+3. [Video Player with Voice Commands](#recipe-3-video-player-with-voice-commands)
+4. [Navigator + Three.js (3D Cube)](#recipe-4)
+5. [Next.js Integration](#recipe-5)
+6. [Custom Plugin: Shake to Undo](#recipe-6-shake-to-undo-plugin-devicemotion-api)
 
 ---
 
@@ -1167,6 +1167,8 @@ core.eventBus.on('intent:media_play', (payload) => {
 
 ---
 
+<a id="recipe-4"></a>
+
 ## Recipe #4: Navigator + Three.js (3D Rotating Cube)
 
 **Goal**: Control a 3D rotating cube with keyboard and gestures—demonstrates Navigator's power in 3D interactive applications.
@@ -1455,6 +1457,8 @@ core.eventBus.on('intent:navigate', (payload) => {
 ---
 
 ---
+
+<a id="recipe-5"></a>
 
 ## Recipe #5: Navigator + Next.js (SSR-Compatible Integration)
 
