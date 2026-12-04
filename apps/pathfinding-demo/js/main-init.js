@@ -21,6 +21,7 @@ import { GestureLED } from './GestureLED.js';
 import { InterfaceStatusHUD } from './InterfaceStatusHUD.js';
 import { CarouselMomentum } from './CarouselMomentum.js';
 import CONFIG from './config.js';
+import { escapeHtml } from './utils/html.js';
 
 // Debug logging system
 const debugLog = [];
@@ -42,9 +43,10 @@ function updateDebugUI() {
     // Update old panel (hidden)
     const logContainer = document.getElementById('debug-log');
     if (logContainer) {
+        // slopless-disable-next-line VBC-070 -- type, timestamp and message are escaped
         logContainer.innerHTML = debugLog.map(entry => `
-            <div class="debug-entry ${entry.type}">
-                <span class="debug-timestamp">[${entry.timestamp}]</span> ${entry.message}
+            <div class="debug-entry ${escapeHtml(entry.type)}">
+                <span class="debug-timestamp">[${escapeHtml(entry.timestamp)}]</span> ${escapeHtml(entry.message)}
             </div>
         `).join('');
     }

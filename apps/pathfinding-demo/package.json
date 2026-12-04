@@ -8,6 +8,7 @@
     "dev": "vite --port 5175",
     "build": "vite build",
     "preview": "vite preview",
+    "test": "vitest run",
     "vercel-build": "cd ../.. && pnpm build && cd apps/pathfinding-demo && vite build"
   },
   "keywords": [

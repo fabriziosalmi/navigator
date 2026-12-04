@@ -340,6 +340,7 @@ export class AdaptiveNavigationSystem {
         
         const description = this.getLevelDescription(newLevel);
         
+        // slopless-disable-next-line VBC-070 -- constants and a locally formatted level number
         notification.innerHTML = `
             <div class="notification-content">
                 <div class="notification-emoji">${emoji}</div>

@@ -4,6 +4,8 @@
  * Supports multiple severity levels: critical, warning, info
  */
 
+import { escapeHtml } from './utils/html.js';
+
 export class ErrorHandler {
     constructor() {
         this.errors = [];
@@ -184,6 +186,7 @@ export class ErrorHandler {
                 text-align: center;
             `;
 
+            // slopless-disable-next-line VBC-070 -- only constant strings from getUserFriendlyMessage
             errorBox.innerHTML = `
                 <div style="font-size: 64px; margin-bottom: 20px;">⚠️</div>
                 <h2 style="margin: 0 0 10px 0; font-size: 24px;">System Error</h2>
@@ -281,11 +284,12 @@ export class ErrorHandler {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         `;
 
+        // slopless-disable-next-line VBC-070 -- constants only; severity is escaped
         toast.innerHTML = `
             <div style="font-size: 24px; flex-shrink: 0;">${icon}</div>
             <div style="flex: 1;">
                 <div style="font-weight: 600; margin-bottom: 4px; text-transform: capitalize;">
-                    ${errorData.severity}
+                    ${escapeHtml(errorData.severity)}
                 </div>
                 <div style="font-size: 14px; opacity: 0.95; line-height: 1.4;">
                     ${this.getUserFriendlyMessage(errorData.message)}

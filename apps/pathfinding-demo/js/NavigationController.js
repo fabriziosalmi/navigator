@@ -1,3 +1,5 @@
+import { escapeHtml, safeUrl } from './utils/html.js';
+
 /**
  * NavigationController - Gestisce la navigazione UI e gli aggiornamenti DOM
  */
@@ -61,13 +63,14 @@ export class NavigationController {
                         case 'video':
                             mediaHTML = `
                                 <video class="card-media" autoplay loop muted playsinline>
-                                    <source src="${cardData.media.url}" type="video/mp4">
+                                    <source src="${escapeHtml(safeUrl(cardData.media.url))}" type="video/mp4">
                                 </video>
                             `;
                             break;
                         case 'image':
                             mediaHTML = `
-                                <img class="card-media" src="${cardData.media.url}" alt="${cardData.title}">
+                                <img class="card-media" src="${escapeHtml(safeUrl(cardData.media.url))}"
+                                     alt="${escapeHtml(cardData.title)}">
                             `;
                             break;
                         case 'audio':
@@ -78,26 +81,27 @@ export class NavigationController {
                                         <div class="wave"></div>
                                         <div class="wave"></div>
                                     </div>
-                                    <p>🎵 ${cardData.media.name}</p>
+                                    <p>🎵 ${escapeHtml(cardData.media.name)}</p>
                                 </div>
                             `;
                             break;
                         case 'icon':
                             mediaHTML = `
                                 <div class="card-icon">
-                                    <div class="icon-large">${cardData.media.icon}</div>
+                                    <div class="icon-large">${escapeHtml(cardData.media.icon)}</div>
                                 </div>
                             `;
                             break;
                     }
                 }
                 
+                // slopless-disable-next-line VBC-070 -- card fields are escaped, media URLs pass safeUrl
                 card.innerHTML = `
                     ${mediaHTML}
-                    <div class="card-header">${cardData.title}</div>
-                    <div class="card-meta">${cardData.meta}</div>
+                    <div class="card-header">${escapeHtml(cardData.title)}</div>
+                    <div class="card-meta">${escapeHtml(cardData.meta)}</div>
                     <div class="card-content">
-                        <p>${cardData.content || `Card ID: ${cardData.id}`}</p>
+                        <p>${escapeHtml(cardData.content || `Card ID: ${cardData.id}`)}</p>
                     </div>
                 `;
                 cardsGrid.appendChild(card);
