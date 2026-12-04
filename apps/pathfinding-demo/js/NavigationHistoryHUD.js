@@ -96,6 +96,7 @@ export class NavigationHistoryHUD {
         iconEl.setAttribute('data-type', type);
         iconEl.setAttribute('data-id', entry.id);
         iconEl.setAttribute('title', this.getActionLabel(entry.action, entry.source));
+        // slopless-disable-next-line VBC-070 -- iconSvg is a constant from this.icons (static SVG)
         iconEl.innerHTML = iconSvg;
         
         // Add to beginning of container

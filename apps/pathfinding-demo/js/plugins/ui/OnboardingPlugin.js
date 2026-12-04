@@ -246,6 +246,7 @@ export class OnboardingPlugin extends BasePlugin {
     }
 
     _renderCalibrationStep(container) {
+        // slopless-disable-next-line VBC-070 -- static markup; only boolean state selects between constant strings
         container.innerHTML = `
             <div class="onboarding-step calibration-step">
                 <div class="step-icon">✋</div>
@@ -282,6 +283,7 @@ export class OnboardingPlugin extends BasePlugin {
     }
 
     _renderGestureTestStep(container) {
+        // slopless-disable-next-line VBC-070 -- static markup; only boolean state selects between constant strings
         container.innerHTML = `
             <div class="onboarding-step gesture-test-step">
                 <div class="step-icon">👉</div>

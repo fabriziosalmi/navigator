@@ -6,6 +6,7 @@
 import '../css/main.css';
 import { BasePlugin, NipValidator, debounce, clamp } from '@navigator.menu/pdk';
 import { CoreMock } from '@navigator.menu/pdk/testing';
+import { escapeHtml, safeUrl } from './html.js';
 
 // Example plugin using BasePlugin
 class DemoPlugin extends BasePlugin {
@@ -227,16 +228,22 @@ function init() {
     const cardElement = document.createElement('article');
     cardElement.className = 'card';
     cardElement.style.animationDelay = `${index * 0.1}s`;
+    const link = safeUrl(card.link);
+    // slopless-disable-next-line VBC-944 -- href is the safeUrl result (http, https or relative) and is escaped
+    const docsAnchor = (href) => `<a href="${escapeHtml(href)}" target="_blank" ` +
+      'rel="noopener" class="btn-docs">📖 Docs</a>';
+    const docsLink = link ? docsAnchor(link) : '';
+    // slopless-disable-next-line VBC-070 -- every card field is escaped, docsLink is built from a checked URL
     cardElement.innerHTML = `
-      <div class="card-icon">${card.icon}</div>
-      <h3>${card.title}</h3>
-      <p class="card-description">${card.description}</p>
-      <p class="card-details">${card.details}</p>
+      <div class="card-icon">${escapeHtml(card.icon)}</div>
+      <h3>${escapeHtml(card.title)}</h3>
+      <p class="card-description">${escapeHtml(card.description)}</p>
+      <p class="card-details">${escapeHtml(card.details)}</p>
       <div class="card-actions">
         <button class="btn-demo">
           <span>▶ Run Demo</span>
         </button>
-        ${card.link ? `<a href="${card.link}" target="_blank" rel="noopener" class="btn-docs">📖 Docs</a>` : ''}
+        ${docsLink}
       </div>
     `;
     

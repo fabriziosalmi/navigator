@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "pnpm --filter @navigator.menu/pdk build && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "dependencies": {
     "@navigator.menu/types": "workspace:*",

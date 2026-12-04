@@ -1,3 +1,5 @@
+import { escapeHtml, safeUrl } from '../../utils/html.js';
+
 /**
  * DomRendererPlugin.js
  * 
@@ -369,13 +371,14 @@ export class DomRendererPlugin extends BasePlugin {
         card.className = 'card';
         card.dataset.index = index;
 
+        // slopless-disable-next-line VBC-070 -- card fields are escaped; _renderCardMedia escapes its own output
         card.innerHTML = `
             <div class="card-inner">
                 ${this._renderCardMedia(cardData.media)}
                 <div class="card-overlay">
-                    <h3 class="card-title">${cardData.title}</h3>
-                    <p class="card-meta">${cardData.meta}</p>
-                    <p class="card-content">${cardData.content}</p>
+                    <h3 class="card-title">${escapeHtml(cardData.title)}</h3>
+                    <p class="card-meta">${escapeHtml(cardData.meta)}</p>
+                    <p class="card-content">${escapeHtml(cardData.content)}</p>
                 </div>
             </div>
         `;
@@ -384,14 +387,15 @@ export class DomRendererPlugin extends BasePlugin {
     }
 
     _renderCardMedia(media) {
+        const url = escapeHtml(safeUrl(media.url));
         if (media.type === 'video') {
-            return `<video class="card-media" autoplay loop muted playsinline src="${media.url}"></video>`;
+            return `<video class="card-media" autoplay loop muted playsinline src="${url}"></video>`;
         } else if (media.type === 'image') {
-            return `<img class="card-media" src="${media.url}" alt="Card image">`;
+            return `<img class="card-media" src="${url}" alt="Card image">`;
         } else if (media.type === 'audio') {
-            return `<div class="card-audio"><span>🎵 ${media.name}</span></div>`;
+            return `<div class="card-audio"><span>🎵 ${escapeHtml(media.name)}</span></div>`;
         } else {
-            return `<div class="card-icon">${media.icon || '📄'}</div>`;
+            return `<div class="card-icon">${escapeHtml(media.icon || '📄')}</div>`;
         }
     }
 
