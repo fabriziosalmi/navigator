@@ -358,6 +358,7 @@ textarea:invalid:focus-visible {
 @media print {
     /* Ensure focus indicators don't print */
     *:focus-visible {
+        /* slopless-disable-next-line VBC-913 -- print media only, focus rings are not printed */
         outline: none;
     }
 
