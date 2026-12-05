@@ -1183,7 +1183,8 @@ async function startExperience() {
     } catch (error) {
         console.error('Error starting experience:', error);
         addDebugEntry(`❌ Error: ${error.message}`, 'error');
-        alert('Unable to access camera. Please grant camera permission and try again.');
+        // Critical: the overlay says camera access is required and offers a reload.
+        errorHandler.log('Camera access denied', 'critical', error);
     }
 }
 
