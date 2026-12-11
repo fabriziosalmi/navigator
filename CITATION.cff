@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+type: software
+message: "If you use navigator in research, benchmarks, or production documentation, please cite it as below."
+title: "navigator"
+abstract: "The Sentient Interface SDK. Navigate the web with gesture, voice, and predictive AI."
+authors:
+  - family-names: "Salmi"
+    given-names: "Fabrizio"
+    alias: "fabriziosalmi"
+repository-code: "https://github.com/fabriziosalmi/navigator"
+url: "https://github.com/fabriziosalmi/navigator"
+license: "MIT"
+version: "3.0.1"
+date-released: "2025-11-15"
+keywords:
+  - "accessibility"
+  - "keyboard-navigation"
+  - "sdk"
+  - "state-management"
+  - "typescript"
+  - "web"
+  - "artificial-intelligence"
+  - "llm"
+  - "developer-tools"
+  - "open-source"
