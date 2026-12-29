@@ -61,7 +61,7 @@
     "terser": "^5.51.3",
     "typescript": "^5.3.3",
     "typescript-eslint": "^8.46.3",
-    "vite": "^6.4.5",
+    "vite": "^6.4.6",
     "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^4.1.12",
     "wait-on": "^7.2.0"
@@ -69,8 +69,8 @@
   "pnpm": {
     "overrides": {
       "happy-dom": "^21.0.4",
-      "esbuild": ">=0.25.0",
-      "vitepress>vite": "^6.4.5",
+      "esbuild": ">=0.25.0 <0.28.0",
+      "vitepress>vite": "^6.4.6",
       "@babel/core": "^7.29.6",
       "@humanfs/node": "^0.16.8",
       "eslint-plugin-sonarjs>minimatch": "^11.0.4",
