@@ -15,6 +15,6 @@
     "@navigator.menu/pdk": "workspace:*"
   },
   "devDependencies": {
-    "vite": "^6.4.5"
+    "vite": "^6.4.6"
   }
 }
